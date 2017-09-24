@@ -37,6 +37,34 @@ Ran 1 test.
 FAILED (failures=1)
 ```
 
+### Writing custom asserts
+The following code is pulled from the unit tests of [log4sh][log4sh], and demonstrates the testing of various conversion patterns. The custom assert was written to reduce code duplication (think the [DRY](http://en.wikipedia.org/wiki/Don't_repeat_yourself) principle) for many tests in that codebase.
+
+```sh
+assertPattern() {
+  msg=''
+  if [ $# -eq 3 ]; then
+    msg=$1
+    shift
+  fi
+  pattern=$1
+  expected=$2
+
+  appender_setPattern ${APP_NAME} "${pattern}"
+  appender_activateOptions ${APP_NAME}
+  actual=`logger_info 'dummy'`
+  msg=`eval "echo \"${msg}\""`
+  assertEquals "${msg}" "${expected}" "${actual}"
+}
+
+testCategoryPattern() {
+  pattern='%c'
+  expected='shell'
+  msg="category '%c' pattern failed: '\${expected}' != '\${actual}'"
+  assertPattern "${msg}" "${expected}" "${pattern}"
+}
+```
+
 ## Misc
 
 ### Passing arguments to test script.
@@ -79,3 +107,10 @@ Ran 1 test.
 
 OK
 ```
+
+### Writing tests for existing commands
+Writing unit tests for a pre-existing binary is not much different than writing unit tests for functions. The only real difference is that you do not have the degree of flexibility of being able to rewrite the command to make testing of unique conditions easier.
+
+If you would like to see an example of testing the **mkdir** command, look [examples/mkdir_test.sh](https://github.com/kward/shunit2/blob/master/examples/mkdir_test.sh).
+
+[log4sh]: https://github.com/kward/log4sh
