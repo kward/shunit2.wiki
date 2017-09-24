@@ -38,9 +38,9 @@ Ran 1 test.
 FAILED (failures=1)
 ```
 
-### Misc
+## Misc
 
-## Passing arguments to test script.
+### Passing arguments to test script.
 Passing command-line arguments to a test script is not a problem, as long as one small requirement is met. Before calling shunit2, use `shift` to shift all the command-line arguments off the stack.
 
 `test_date_cmd.sh` -- The following code demonstrates proper usage.
