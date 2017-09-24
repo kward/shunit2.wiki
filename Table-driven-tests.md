@@ -1,5 +1,5 @@
 # Table-driven tests
-Table-driven tests (also known as keyword-driven testing) are one of the most powerful ways to test functionality. They enable a developer to test multiple cases easily, and also allow additional tests to be added with relatively little code.
+Table-driven tests (also known as [keyword-driven testing](https://en.wikipedia.org/wiki/Keyword-driven_testing)) are one of the most powerful ways to test functionality. They enable a developer to test multiple cases easily, and also allow additional tests to be added with relatively little code.
 
 Table-driven tests use a table of data to drive tests. They frequently include expected test behavior (e.g. an expected return code), and a keyword or description to include in output failure messages.
 
