@@ -1,9 +1,49 @@
 # Cookbook
 
-## Passing arguments to test script
+## Asserts
+
+### Using command output in assert message.
+Let's say a function was called, and the output should be included to help in debugging the test. This is the recommended way to do so.
+
+`test_good_bad.sh`
+```sh
+#!/bin/bash
+  
+good() { echo "Wohoo!!"; }
+bad() { echo "Booo :-("; return 123; }
+
+test_functions() {
+  # Naively hope that all functions return true.
+  while read desc fn; do
+    output=$(${fn} 2>&1)
+    rtrn=$?
+    assertTrue "${desc}: unexpected error (${rtrn}); ${output}" ${rtrn}
+  done <<EOF
+good() good
+bad()  bad
+EOF
+}
+
+. ~/lib/sh/shunit2
+```
+
+Testing the code show that the `bad` output is added to the `assertTrue` output.
+```
+$ ./test_good_bad.sh 
+test_functions
+ASSERT:bad(): unexpected error (123); Booo :-(
+
+Ran 1 test.
+
+FAILED (failures=1)
+```
+
+### Misc
+
+## Passing arguments to test script.
 Passing command-line arguments to a test script is not a problem, as long as one small requirement is met. Before calling shunit2, use `shift` to shift all the command-line arguments off the stack.
 
-The following code (saved as `test_date_cmd.sh`) demonstrates proper usage.
+`test_date_cmd.sh` -- The following code demonstrates proper usage.
 ```sh
 #!/bin/bash
   
