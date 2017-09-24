@@ -15,8 +15,7 @@ bad() { echo "Booo :-("; return 123; }
 test_functions() {
   # Naively hope that all functions return true.
   while read desc fn; do
-    output=$(${fn} 2>&1)
-    rtrn=$?
+    output=$(${fn} 2>&1); rtrn=$?
     assertTrue "${desc}: unexpected error (${rtrn}); ${output}" ${rtrn}
   done <<EOF
 good() good
