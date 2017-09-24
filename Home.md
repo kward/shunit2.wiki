@@ -35,7 +35,7 @@ If you would like to verify the GPG signatures of the releases, please take a lo
 ### 2.1.x release series
 Release | Date | Known Issues
 ------- | ---- | ------------
-2.1.7 | Active development (as of 2017-09-24) |
+2.1.7pre | Active development |
 [2.1.6](http://shunit2.googlecode.com/files/shunit2-2.1.6.tgz) | Sun May 1 2011 |
 [2.1.5](http://shunit2.googlecode.com/files/shunit2-2.1.5.tgz) | Wed Oct 29 2008 |
 [2.1.4](http://shunit2.googlecode.com/files/shunit2-2.1.4.tgz) | Fri Jul 11 2008 |
