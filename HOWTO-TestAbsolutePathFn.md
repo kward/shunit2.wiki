@@ -10,7 +10,7 @@ I once had a tiny shell function I needed to write that took a relative path (e.
 
 ## Solution ##
 Here was my first go. I wrapped the function in a simple shell script for easier testing and got the following:
-```
+```shell
 #! /bin/sh
 
 myBase="`basename $0`"
@@ -30,7 +30,7 @@ echo "myDir='${myDir}' myBase='${myBase}'"
 ```
 
 I saved the script as `${HOME}/bin/reltoabs` and called it from my home directory like this:
-```
+```con sole
 [kward@laptop]~$ ./bin/reltoabs
 myDir='/home/kward/bin' myBase='reltoabs'
 ```
@@ -60,7 +60,7 @@ Below are two files. The first is a shell script snippit that gets included (a.k
 By the time I was to this stage, I had already included the `reltoabs()` function into a more general `shlib_base.inc` library and renamed it to `shlib_relToAbsPath()`, so the source provided looks a bit different than before. You will also notice that I keep a copy of `shunit2` in my HOME directory referenced as `${HOME}/lib/sh/shunit2`. The second file expects this, so if you want to duplicate these results, you will need to fix that.
 
 `shlib_base.inc`
-```
+```shell
 shlib_relToAbsPath()
 {
   _shlib_path=$1
@@ -81,7 +81,7 @@ shlib_relToAbsPath()
 ```
 
 `shlib_base_test`
-```
+```shell
 #! /bin/sh
 
 #-----------------------------------------------------------------------------
@@ -132,7 +132,7 @@ oneTimeSetUp()
 ```
 
 After a small chunk of time (something like 15min) I had a working regex. The unit test greatly improved my testing rate. Running the eventual unit test produces the following output:
-```
+```shell
 $ ./shlib_base_test 
 #
 # Performing tests
@@ -166,7 +166,7 @@ To start with, I ran my unit test to see what kind of output I would get. It fai
 Well, needless to say, I removed the offending `-r` command-line flag from **sed**, and got to work. The process was much easier this time as I already had a working unit test, so all I had to do was tweak my regex until it worked. It didn't take long, maybe 5 minutes, before I had a working test. This time, I tested the regex in both Linux _and_ Solaris, and as such I was confident that I had a working function for both platforms.
 
 Final `shlib_base.inc`
-```
+```shell
 shlib_relToAbsPath()
 {
   _shlib_path=$1
@@ -196,7 +196,7 @@ _**Update:** Oct 2008_
 Believe it or not, more than a year and a half after I wrote the original document, I found more bugs! I bet you're not surprised. Basically, including multiple parent references caused problems. Here is the latest version of my code.
 
 `shlib_base.inc`
-```
+```shell
 shlib_relToAbsPath()
 {
   shlib_path_=$1
@@ -220,7 +220,7 @@ shlib_relToAbsPath()
 ```
 
 `shlib_base_test`
-```
+```shell
 testRelToAbsPath()
 {
   parent=`dirname ${PWD}`
