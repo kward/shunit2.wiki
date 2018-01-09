@@ -26,16 +26,15 @@ _Tested Shells_
   * [Zsh](http://www.zsh.org/) - (**`zsh`**)
 
 ## Downloading
-There are two current release series of shUnit2 available. The 2.0 series is the stable release, and it contains only bug fixes. The 2.1 series is meant for new features and is still under active development. The 2.1 series of shUnit2 has its own set of unit tests, and should be considered fine for daily use.
+There are two current release series of shUnit2 available. The 2.0 series is the stable release, and it contains only bug fixes. The 2.1 series is meant for new features and is still under active development. The 2.1 series of shUnit2 has its own set of unit tests, and should be considered stable for production use.
 
-If you would like to verify the GPG signatures of the releases, please take a look at my [GnuPG Info](http://forestent.com/wiki/Info:GnuPG) page. **TODO(20170924:kward):** Fix the link!
-
-⚠️ As of 2017-09-24, all release links are broken as they were hosted on the now defunct http://googlecode.com. It is recommended to use the most recent release if at all possible. A new 2.1.7 release will be made soon for those who need to package shUnit2.
+⚠️ Release links for v2.1.6 and before are broken as they were hosted on the now defunct http://googlecode.com. It is recommended to use the most recent release if at all possible.
 
 ### 2.1.x release series
 Release | Date | Known Issues
 ------- | ---- | ------------
-2.1.7pre | Active development |
+2.1.8pre | Active development |
+[2.1.7](https://github.com/kward/shunit2/releases/tag/v2.1.7) | Wed Jan 10 2018 |
 [2.1.6](http://shunit2.googlecode.com/files/shunit2-2.1.6.tgz) | Sun May 1 2011 |
 [2.1.5](http://shunit2.googlecode.com/files/shunit2-2.1.5.tgz) | Wed Oct 29 2008 |
 [2.1.4](http://shunit2.googlecode.com/files/shunit2-2.1.4.tgz) | Fri Jul 11 2008 |
