@@ -5,9 +5,9 @@
 ### Using command output in assert message.
 Let's say a function was called, and the output should be included to help in debugging the test. This is the recommended way to do so.
 
-`test_good_bad.sh`
 ```sh
 #!/bin/bash
+# test_good_bad.sh
   
 good() { echo "Wohoo!!"; }
 bad() { echo "Booo :-("; return 123; }
@@ -27,7 +27,7 @@ EOF
 ```
 
 Testing the code show that the `bad` output is added to the `assertTrue` output.
-```
+```console
 $ ./test_good_bad.sh 
 test_functions
 ASSERT:bad(): unexpected error (123); Booo :-(
@@ -70,9 +70,9 @@ testCategoryPattern() {
 ### Passing arguments to test script.
 Passing command-line arguments to a test script is not a problem, as long as one small requirement is met. Before calling shunit2, use `shift` to shift all the command-line arguments off the stack.
 
-`test_date_cmd.sh` -- The following code demonstrates proper usage.
 ```sh
 #!/bin/bash
+# test_date_cmd.sh
   
 # Echo any provided arguments.
 [ $# -gt 0 ] && echo "ARGC: $# 1:$1 2:$2 3:$3"
@@ -89,7 +89,7 @@ shift $#
 ```
 
 Calling the command without arguments.
-```
+```console
 $ ./test_date_cmd.sh 
 test_date_cmd
 
