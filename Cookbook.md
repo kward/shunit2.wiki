@@ -111,6 +111,19 @@ OK
 ### Writing tests for existing commands
 Writing unit tests for a pre-existing binary is not much different than writing unit tests for functions. The only real difference is that you do not have the degree of flexibility of being able to rewrite the command to make testing of unique conditions easier.
 
-If you would like to see an example of testing the **mkdir** command, look [examples/mkdir_test.sh](https://github.com/kward/shunit2/blob/master/examples/mkdir_test.sh).
+If you would like to see an example of testing the **mkdir** command, look [examples/mkdir_test.sh][mkdir_test_sh].
+
+[mkdir_test_sh]: https://github.com/kward/shunit2/blob/master/examples/mkdir_test.sh
+
+### Writing unit tests that mock files
+Mocking files is not difficult, but it usually requires slightly refactoring the code under test so that the code isn't only using constants to specify the files to be read. To alternatives are:
+
+- The filename to be read should be passed into a function that reads the file, allowing a unit test to pass a different file in.
+- A function should be provided that returns the filename to be read, and that function returns a filename according to whether the code is functioning normally, or under test.
+
+Example code for both of these can be seen in [examples/mock_file.sh][mock_file_sh] and [examples/mock_file_test.sh][mock_file_test_sh]
+
+[mock_file_sh]: https://github.com/kward/shunit2/blob/master/examples/mock_file.sh
+[mock_file_test_sh]: https://github.com/kward/shunit2/blob/master/examples/mock_file_test.sh
 
 [log4sh]: https://github.com/kward/log4sh
