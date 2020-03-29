@@ -6,33 +6,23 @@ _These instructions describe how to make an shUnit2 release. This document cover
 
 Install `gnupg` if it isn't already installed. _Copying of the keychain from a known source not documented here._
 
-```
-$ brew install gnupg
-```
+    $ brew install gnupg
 
-Verify the signing key.
+Verify the signing key by checking for the presence of the secret key.
 
 ```
-$ gpg -k 4E1B251C
-pub   rsa4096 2017-10-18 [SC] [expires: 2021-10-18]
-      E6F15D6E64FE00A9ECD00362E52196194E1B251C
-uid           [ultimate] Kate Ward <kate.ward@forestent.com>
-sub   rsa4096 2017-10-18 [E] [expires: 2021-10-18]
-
 $ gpg -K 4E1B251C
 sec   rsa4096 2017-10-18 [SC] [expires: 2021-10-18]
       E6F15D6E64FE00A9ECD00362E52196194E1B251C
 uid           [ultimate] Kate Ward <kate.ward@forestent.com>
 ssb   rsa4096 2017-10-18 [E] [expires: 2021-10-18]
-
 ```
 
-Configure `git` with the correct signing key.
+Verify the correct signing email. If this isn't set, see [Setting your commit email address in Git](https://help.github.com/en/github/setting-up-and-managing-your-github-user-account/setting-your-commit-email-address#setting-your-commit-email-address-in-git).
 
 ```
-$ git config user.name       'Kate Ward'
-$ git config user.email      kate.ward@forestent.com
-$ git config user.signingkey 4E1B251C
+$ git config user.email
+kate.ward@forestent.com
 ```
 
 # Steps
@@ -95,18 +85,18 @@ Verify the build on Travis CI at https://travis-ci.org/github/kward/shunit2.
 
 ## Finalize the release
 
-Create a signed tag in the local repository.
+Find previous tags (out of curiosity).
 
 ```
-$ git tag -s v2.1.8 -m 'Signed 2.1.8 tag.'
 $ git tag -l "v2.1.*"
 v2.1.6
 v2.1.7
-v2.1.8
 ```
+
+Tag the release in the local repository.
+
+    $ git tag -s v2.1.8 -m 'Signed 2.1.8 tag.'
 
 Push the tag to the origin.
 
-```
-$ git push origin --tags
-```
+    $ git push origin --tags
