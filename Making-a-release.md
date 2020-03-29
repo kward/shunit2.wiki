@@ -98,3 +98,7 @@ Tag the release in the local repository.
 Push the tag to the origin.
 
     $ git push origin --tags
+
+## Create the release
+
+Draft a new release on the [Releases](https://github.com/kward/shunit2/releases) page. Look at a previous release for some ideas on what to write.
