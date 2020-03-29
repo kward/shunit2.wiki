@@ -6,8 +6,6 @@ _These instructions describe how to make an shUnit2 release. This document cover
 
 Install `gnupg` if it isn't already installed. _Copying of the keychain from a known source not documented here._
 
-    $ brew install gnupg
-
 Verify the signing key by checking for the presence of the secret key.
 
 ```
