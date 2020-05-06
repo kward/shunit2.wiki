@@ -58,7 +58,7 @@ fi
 ### Wrapping
 
 Lines of code should be no longer than 80 characters unless absolutely
-necessary. When lines are wrapped using the backslash character '\', subsequent
+necessary. When lines are wrapped using the backslash character '\\', subsequent
 lines should be indented with four (4) spaces so as to differentiate from the
 standard spacing of two characters. Tabs may *not* be used.
 
