@@ -37,6 +37,51 @@ Ran 1 test.
 FAILED (failures=1)
 ```
 
+### Verifying command output
+The most straightforward method is to pipe `STDOUT` and `STDERR` to files, and use the `diff` or `grep` command against those files. To simplify this, shUnit2 provides a temporary directory for writing such files that will be automatically cleaned up at the end of the test run.
+
+The minimal solution for this looks like this. For a slightly more helpful example, see [examples/output_test.sh](https://github.com/kward/shunit2/blob/master/examples/output_test.sh).
+
+```shell
+#! /bin/sh
+
+generateOutput() {
+  echo 'this output went to STDOUT'
+  echo 'this output went to STDERR' >&2
+  return 1
+}
+
+testGenerateOutput() {
+  ( generateOutput >"${stdoutF}" 2>"${stderrF}" )
+  assertTrue "the command exited with an error" $?
+
+  # This test will pass because the grepped output matches.
+  grep -q 'STDOUT' "${stdoutF}"
+  assertTrue 'STDOUT message missing' $?
+
+  # This test will fail because the grepped output doesn't match.
+  grep -q 'ST[andar]DERR[or]' "${stderrF}"
+  assertTrue 'STDERR message missing' $?
+
+  return 0
+}
+
+oneTimeSetUp() {
+  # Define global variables for command output.
+  stdoutF="${SHUNIT_TMPDIR}/stdout"
+  stderrF="${SHUNIT_TMPDIR}/stderr"
+}
+
+setUp() {
+  # Truncate the output files.
+  cp /dev/null "${stdoutF}"
+  cp /dev/null "${stderrF}"
+}
+
+# Load and run shUnit2.
+. ./shunit2
+```
+
 ### Writing custom asserts
 The following code is pulled from the unit tests of [log4sh][log4sh], and demonstrates the testing of various conversion patterns. The custom assert was written to reduce code duplication (think the [DRY](http://en.wikipedia.org/wiki/Don't_repeat_yourself) principle) for many tests in that codebase.
 
