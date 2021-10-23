@@ -10,6 +10,34 @@ Wrap the code in ( ) chars to execute it in a sub-shell (e.g. https://github.com
 )
 ```
 
+## Can I use ${LINENO} to show line numbers?
+Possibly… it depends on your shell.
+
+Different shells behave differently, so there is no one method that always works. The main documentation provides information on [including line numbers in asserts using macros](https://github.com/kward/shunit2#including-line-numbers-in-asserts-macros). This is the most portable solution if portability is what you need.
+
+You are of course always welcome to use the `${LINENO}` variable in your assert messages. For example, this script…
+
+```shell
+#!/bin/sh
+testMyThing() {
+  assertEquals "[${LINENO}] same, but different" 1 2
+  return 0
+}
+. ./shunit2
+```
+
+produces the following output when run.
+
+```
+$ sh blah_test.sh 
+testMyThing
+ASSERT:[4] same, but different expected:<1> but was:<2>
+
+Ran 1 test.
+
+FAILED (failures=1)
+```
+
 # Shell specifics
 
 ## Can I have hyphen '-' characters in my test function names?
