@@ -10,6 +10,13 @@ Wrap the code in ( ) chars to execute it in a sub-shell (e.g. https://github.com
 )
 ```
 
+# Shell specifics
+
+## Can I have hyphen '-' characters in my test function names?
+No, hyphens are not supported.
+
+shUnit2 was designed to be as portable as possible, which means it tries to support POSIX wherever possible. Hyphens are not part of the POSIX standard for shells for the [Function Definition Command](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_05) as a shell [Name](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_235) requires characters from the [Portable Character Set](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap06.html#tag_06_01).
+
 # shUnit2 Internals
 ## How do the oneTimeSetUp() and oneTimeTearDown() functions work if they don't actually exist?
 These functions are created as executables in the temporary directory that is created for each shUnit2 execution. When a shell script makes a call to a function, but that function doesn't exist, the shell will look in the current `PATH` for a command of the same name. This fact is taken advantage of by shUnit2 so that any provided function is called, but if they don't exist, no error is generated because a command of the same name also exists.
