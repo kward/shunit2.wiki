@@ -173,7 +173,8 @@ Example code for both of these can be seen in [examples/mock_file.sh][mock_file_
 
 # Third-party packages
 
-## Homebrew (for macOS)
+## macOS
+### Homebrew
 https://brew.sh/
 
 Install shunit2.
