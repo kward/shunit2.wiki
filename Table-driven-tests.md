@@ -217,24 +217,24 @@ testRelToAbsPath() {
 
   # Save STDIN and redirect it from an in-line file.
   exec 9<&0 <<EOF
-abc ${cwd}/abc
-abc/def ${cwd}/abc/def
-abc/def/ghi ${cwd}/abc/def/ghi
-abc/./def ${cwd}/abc/def
-abc/../def ${cwd}/def
-abc/../def/../ghi ${cwd}/ghi
-/abc /abc
-/abc/def /abc/def
-/abc/def/ghi /abc/def/ghi
-/abc/def/../../ghi /ghi
+abc                    ${cwd}/abc
+abc/def                ${cwd}/abc/def
+abc/def/ghi            ${cwd}/abc/def/ghi
+abc/./def              ${cwd}/abc/def
+abc/../def             ${cwd}/def
+abc/../def/../ghi      ${cwd}/ghi
+/abc                   /abc
+/abc/def               /abc/def
+/abc/def/ghi           /abc/def/ghi
+/abc/def/../../ghi     /ghi
 /abc/def/ghi/../../jkl /abc/jkl
-/abc/../def /def
-/abc/../def/../ghi /ghi
-./abc ${cwd}/abc
-../abc ${parent}/abc
-../abc/def ${parent}/abc/def
-../../abc/def ${grandparent}/abc/def
-${cwd}/../../abc/def ${grandparent}/abc/def
+/abc/../def            /def
+/abc/../def/../ghi     /ghi
+./abc                  ${cwd}/abc
+../abc                 ${parent}/abc
+../abc/def             ${parent}/abc/def
+../../abc/def          ${grandparent}/abc/def
+${cwd}/../../abc/def   ${grandparent}/abc/def
 EOF
   while read relPath absPath; do
     # Ignore comment and blank lines.
