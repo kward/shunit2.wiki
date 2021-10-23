@@ -1,8 +1,6 @@
-# Cookbook
+# Asserts
 
-## Asserts
-
-### Using command output in assert message.
+## Using command output in assert message.
 Let's say a function was called, and the output should be included to help in debugging the test. This is the recommended way to do so.
 
 ```sh
@@ -37,7 +35,7 @@ Ran 1 test.
 FAILED (failures=1)
 ```
 
-### Verifying command output
+## Verifying command output
 The most straightforward method is to pipe `STDOUT` and `STDERR` to files, and use the `diff` or `grep` command against those files. To simplify this, shUnit2 provides a temporary directory for writing such files that will be automatically cleaned up at the end of the test run.
 
 The minimal solution for this looks like this. For a slightly more helpful example, see [examples/output_test.sh](https://github.com/kward/shunit2/blob/master/examples/output_test.sh).
@@ -82,7 +80,7 @@ setUp() {
 . ./shunit2
 ```
 
-### Writing custom asserts
+## Writing custom asserts
 The following code is pulled from the unit tests of [log4sh][log4sh], and demonstrates the testing of various conversion patterns. The custom assert was written to reduce code duplication (think the [DRY](http://en.wikipedia.org/wiki/Don't_repeat_yourself) principle) for many tests in that codebase.
 
 ```sh
@@ -110,9 +108,9 @@ testCategoryPattern() {
 }
 ```
 
-## Misc
+# Misc
 
-### Passing arguments to test script.
+## Passing arguments to test script.
 Passing command-line arguments to a test script is not a problem, as long as one small requirement is met. Before calling shunit2, use `shift` to shift all the command-line arguments off the stack.
 
 ```sh
@@ -153,14 +151,14 @@ Ran 1 test.
 OK
 ```
 
-### Writing tests for existing commands
+## Writing tests for existing commands
 Writing unit tests for a pre-existing binary is not much different than writing unit tests for functions. The only real difference is that you do not have the degree of flexibility of being able to rewrite the command to make testing of unique conditions easier.
 
 If you would like to see an example of testing the **mkdir** command, look [examples/mkdir_test.sh][mkdir_test_sh].
 
 [mkdir_test_sh]: https://github.com/kward/shunit2/blob/master/examples/mkdir_test.sh
 
-### Writing unit tests that mock files
+## Writing unit tests that mock files
 Mocking files is not difficult, but it usually requires slightly refactoring the code under test so that the code isn't only using constants to specify the files to be read. To alternatives are:
 
 - The filename to be read should be passed into a function that reads the file, allowing a unit test to pass a different file in.
@@ -172,3 +170,33 @@ Example code for both of these can be seen in [examples/mock_file.sh][mock_file_
 [mock_file_test_sh]: https://github.com/kward/shunit2/blob/master/examples/mock_file_test.sh
 
 [log4sh]: https://github.com/kward/log4sh
+
+# Third-party packages
+
+## Homebrew (for macOS)
+https://brew.sh/
+
+Install shunit2.
+
+```
+$ brew install shunit2
+```
+
+Create a basic `homebrew_test.sh` test.
+
+```shell
+testHomebrew() {
+  assertTrue 0
+}
+. /usr/local/bin/shunit2
+```
+
+Run the test.
+```
+$ sh homebrew_test.sh
+testHomebrew
+
+Ran 1 test.
+
+OK
+```
