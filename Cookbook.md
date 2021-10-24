@@ -143,7 +143,8 @@ OK
 
 Calling the command with arguments.
 ```
-#:3 1:a 2:b 3:c
+$ ./test_date_cmd.sh a b c
+ARGC: #:3 1:a 2:b 3:c
 test_date_cmd
 
 Ran 1 test.
